@@ -1,0 +1,58 @@
+class Departamento:
+    def __init__(self, nombre, area):
+        self.__nombre = nombre
+        self.__area = area
+        self.__empleados = []
+
+    def contratar(self, empleado):
+        self.__empleados.append(empleado)
+
+    def mostrarEmpleados(self):
+        if self.__empleados != []:
+            print(f"Departamento: {self.__nombre}, Área: {self.__area}")
+            for empleado in self.__empleados:
+                print(empleado)
+        else:
+            print(f"Departamento: {self.__nombre}, Área: {self.__area}")
+            print("No hay empleados en este departamento.")
+
+    def cambioSalario(self, nuevo_sueldo):
+        for empleado in self.__empleados:
+                empleado.__Empleado__sueldo = nuevo_sueldo
+
+    def verificarEmpleado(self, empleado, departamento2):
+        if empleado in self.__empleados:
+            if empleado in departamento2.__empleados:
+                return f"{empleado} del departamento 1, tambien pertenece al departamento 2"
+            
+    def moverEmpleado(self, empleado, nuevoDepartamento):
+        if empleado in self.__empleados:
+            self.__empleados.remove(empleado)
+            nuevoDepartamento.contratar(empleado)
+
+class Empleado:
+    def __init__(self, nombre, cargo, sueldo):
+        self.__nombre = nombre
+        self.__cargo = cargo
+        self.__sueldo = sueldo
+
+    def __str__(self):
+        return f"Empleado: {self.__nombre}, Cargo: {self.__cargo}, Sueldo: {self.__sueldo}"
+Departamento1 = Departamento("Recursos Humanos", 10)
+Departamento2 = Departamento("Desarrollo", 10)
+Empleado1 = Empleado("Ana", "Gerente", 5000)
+Empleado2 = Empleado("Luis", "Desarrollador", 4000)
+Empleado3 = Empleado("Marta", "Analista", 3500)
+Empleado4 = Empleado("Carlos", "Soporte", 3000)
+Departamento1.contratar(Empleado1)
+Departamento1.contratar(Empleado2)
+Departamento1.contratar(Empleado3)
+Departamento1.mostrarEmpleados()
+Departamento2.mostrarEmpleados()
+Departamento1.cambioSalario(6000)
+Departamento1.mostrarEmpleados()
+Departamento1.moverEmpleado(Empleado1, Departamento2)
+Departamento1.moverEmpleado(Empleado2, Departamento2)
+Departamento1.moverEmpleado(Empleado3, Departamento2)
+Departamento1.mostrarEmpleados()
+Departamento2.mostrarEmpleados()
